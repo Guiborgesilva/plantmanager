@@ -1,20 +1,44 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import React, { useEffect, useState } from 'react'
+import * as SplashScreen from 'expo-splash-screen'
+import { Welcome } from './src/pages/Welcome'
+import { UserIdentification } from './src/pages/UserIdentification'
+
+import {
+    useFonts,
+    Jost_400Regular,
+    Jost_600SemiBold
+} from '@expo-google-fonts/jost'
+import { Confirmation } from './src/pages/Confirmation'
+
+SplashScreen.preventAutoHideAsync()
 
 export default function App() {
-  return (
-    <View style={styles.container}>
-      <Text>Open up App.tsx to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
-  );
-}
+    const [fontsLoaded] = useFonts({
+        Jost_400Regular,
+        Jost_600SemiBold
+    })
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
+    const [isReady, setIsReady] = useState(false)
+
+    useEffect(() => {
+        async function hideSplash() {
+            if (fontsLoaded) {
+                await SplashScreen.hideAsync()
+            }
+        }
+
+        hideSplash()
+    }, [fontsLoaded])
+
+    if (!fontsLoaded) {
+        return null
+    }
+
+    return (
+        <>
+            {/* <Welcome /> */}
+            {/* <UserIdentification /> */}
+            <Confirmation />
+        </>
+    )
+}
