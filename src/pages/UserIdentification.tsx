@@ -12,11 +12,13 @@ import { Button } from '../components/Button'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import colors from '../styles/colors'
 import fonts from '../styles/fonts'
+import { useNavigation } from '@react-navigation/native'
 
 export function UserIdentification() {
     const [isFocused, setIsFocused] = useState(false)
     const [isFilled, setIsFilled] = useState(false)
     const [name, setName] = useState<string>()
+    const navigation = useNavigation()
 
     function handleInputBlur() {
         setIsFocused(false)
@@ -30,6 +32,10 @@ export function UserIdentification() {
     function handleInputChange(value: string) {
         setIsFilled(!!value)
         setName(value)
+    }
+
+    function handleSubmit() {
+        navigation.navigate('Confirmation')
     }
 
     return (
@@ -63,7 +69,10 @@ export function UserIdentification() {
                             onChangeText={handleInputChange}
                         />
                         <View style={styles.footer}>
-                            <Button text="Confirmar" />
+                            <Button
+                                title="Confirmar"
+                                onPress={handleSubmit}
+                            />
                         </View>
                     </View>
                 </View>
