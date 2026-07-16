@@ -1,4 +1,4 @@
 declare module '*.png' {
-    const content: ane;
-    export default content;
+    const content: any
+    export default content
 }

@@ -17,7 +17,7 @@ export default function App() {
         Jost_600SemiBold
     })
 
-    const [isReady, setIsReady] = useState(false)
+    // const [isReady, setIsReady] = useState(false)
 
     useEffect(() => {
         async function hideSplash() {

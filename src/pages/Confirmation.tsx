@@ -2,21 +2,38 @@ import React from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { Button } from '../components/Button'
+import { useNavigation, useRoute } from '@react-navigation/native'
+import type { NativeStackNavigationProp } from '@react-navigation/native-stack'
+import type { RootParamList } from '../routes/AppRoutes'
+
 import fonts from '../styles/fonts'
 import colors from '../styles/colors'
+import type { ConfirmationProps } from '../@types/interfaces'
+
+const emojis = {
+    hug: '🤗',
+    smile: '😄'
+}
 
 export function Confirmation() {
+    const navigation = useNavigation<NativeStackNavigationProp<RootParamList>>()
+    const routes = useRoute()
+
+    const { title, subtitle, buttonTitle, icon, nextScreen } =
+        routes.params as ConfirmationProps
+
+    function handleMoveOn() {
+        navigation.navigate(nextScreen)
+    }
+
     return (
         <SafeAreaView style={styles.container}>
             <View style={styles.content}>
-                <Text style={styles.emoji}>😄</Text>
-                <Text style={styles.title}>Prontinho!</Text>
-                <Text style={styles.subtitle}>
-                    Agora vamos começar a cuidar das suas
-                    plantinhas com muito cuidado!
-                </Text>
+                <Text style={styles.emoji}>{emojis[icon]}</Text>
+                <Text style={styles.title}>{title}</Text>
+                <Text style={styles.subtitle}>{subtitle}</Text>
                 <View style={styles.footer}>
-                    <Button title="Continuar" />
+                    <Button title={buttonTitle} onPress={handleMoveOn} />
                 </View>
             </View>
         </SafeAreaView>
