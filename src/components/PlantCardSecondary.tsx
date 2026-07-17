@@ -10,6 +10,7 @@ import {
 import { SvgFromUri } from 'react-native-svg'
 import colors from '../styles/colors'
 import fonts from '../styles/fonts'
+import { Feather } from '@expo/vector-icons'
 
 interface PlantProps extends TouchableHighlightProps {
     data: {
@@ -17,9 +18,16 @@ interface PlantProps extends TouchableHighlightProps {
         photo: string
         hour: string
     }
+    handleRemove: () => void
 }
 
-export function PlantCardSecondary({ data, ...rest }: PlantProps) {
+function handleRemove() {}
+
+export function PlantCardSecondary({
+    data,
+    handleRemove,
+    ...rest
+}: PlantProps) {
     return (
         <TouchableOpacity style={styles.container} {...rest}>
             <SvgFromUri uri={data.photo} width={50} height={50} />
@@ -27,6 +35,11 @@ export function PlantCardSecondary({ data, ...rest }: PlantProps) {
             <View style={styles.details}>
                 <Text style={styles.timeLabel}>Regar às</Text>
                 <Text style={styles.time}>{data.hour}</Text>
+            </View>
+            <View style={styles.removeButton}>
+                <TouchableOpacity onPress={handleRemove}>
+                    <Feather name="trash" size={28} color={colors.red} />
+                </TouchableOpacity>
             </View>
         </TouchableOpacity>
     )
@@ -63,5 +76,8 @@ const styles = StyleSheet.create({
         fontSize: 16,
         fontFamily: fonts.heading,
         color: colors.body_dark
+    },
+    removeButton: {
+        marginLeft: 50
     }
 })
