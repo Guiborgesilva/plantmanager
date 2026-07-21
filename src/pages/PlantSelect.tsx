@@ -4,7 +4,8 @@ import {
     Text,
     StyleSheet,
     FlatList,
-    ActivityIndicator
+    ActivityIndicator,
+    Button
 } from 'react-native'
 
 import { Header } from '../components/Header'
@@ -18,7 +19,7 @@ import colors from '../styles/colors'
 import api from '../services/api'
 import { useNavigation } from '@react-navigation/native'
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack'
-import type { RootParamList } from '../routes/AppRoutes'
+import type { RootParamList } from '../@types/interfaces'
 
 interface EnvironmentProps {
     key: string
@@ -193,7 +194,7 @@ const styles = StyleSheet.create({
         height: 40,
         justifyContent: 'center',
         paddingBottom: 5,
-        marginLeft: 30,
+        paddingHorizontal: 30,
         marginVertical: 32
     },
     plants: {

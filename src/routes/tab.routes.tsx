@@ -22,7 +22,7 @@ export default function AuthRoutes() {
             }}
         >
             <AppTab.Screen
-                name="Nova Planta"
+                name="PlantSelect"
                 component={PlantSelect}
                 options={{
                     tabBarIcon: ({ size, color }) => (
@@ -31,11 +31,12 @@ export default function AuthRoutes() {
                             size={size}
                             color={color}
                         />
-                    )
+                    ),
+                    tabBarLabel: 'Nova Planta'
                 }}
             />
             <AppTab.Screen
-                name="Minhas Plantas"
+                name="MyPlants"
                 component={MyPlants}
                 options={{
                     tabBarIcon: ({ size, color }) => (
@@ -44,7 +45,8 @@ export default function AuthRoutes() {
                             size={size}
                             color={color}
                         />
-                    )
+                    ),
+                    tabBarLabel: 'Minhas Plantas'
                 }}
             />
         </AppTab.Navigator>

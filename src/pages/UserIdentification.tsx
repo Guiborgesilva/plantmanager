@@ -16,7 +16,7 @@ import { SafeAreaView } from 'react-native-safe-area-context'
 import colors from '../styles/colors'
 import fonts from '../styles/fonts'
 import { useNavigation } from '@react-navigation/native'
-import { RootParamList } from '../routes/AppRoutes'
+import type { RootParamList } from '../@types/interfaces'
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack'
 
 export function UserIdentification() {
@@ -35,17 +35,19 @@ export function UserIdentification() {
     }
 
     function handleInputChange(value: string) {
-        setIsFilled(!!value)
         setName(value)
+        setIsFilled(!!value.trim())
     }
 
     async function handleSubmit() {
-        if (!name) {
+        const formattedName = name?.trim()
+
+        if (!formattedName) {
             return Alert.alert('Me diz como chamar você 😥')
         }
 
         try {
-            await AsyncStorage.setItem('@plantmanager:user', name)
+            await AsyncStorage.setItem('@plantmanager:user', formattedName)
 
             navigation.navigate('Confirmation', {
                 title: 'Prontinho',
@@ -85,6 +87,7 @@ export function UserIdentification() {
                                         borderColor: colors.green
                                     }
                                 ]}
+                                value={name}
                                 placeholder="Digite um nome"
                                 onBlur={handleInputBlur}
                                 onFocus={handleInputFocus}

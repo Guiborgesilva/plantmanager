@@ -13,7 +13,7 @@ import wateringImg from '../assets/watering.png'
 import colors from '../styles/colors'
 import fonts from '../styles/fonts'
 import { useNavigation } from '@react-navigation/native'
-import { RootParamList } from '../routes/AppRoutes'
+import type { RootParamList } from '../@types/interfaces'
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack'
 
 export function Welcome() {

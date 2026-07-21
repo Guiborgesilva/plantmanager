@@ -26,7 +26,8 @@ import DateTimePicker, {
 } from '@react-native-community/datetimepicker'
 import { format, isBefore } from 'date-fns'
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack'
-import type { RootParamList } from '../routes/AppRoutes'
+import type { RootParamList } from '../@types/interfaces'
+import { Feather } from '@expo/vector-icons'
 
 interface Params {
     plant: PlantProps
@@ -61,6 +62,10 @@ export function PlantSave() {
         setShowDatePicker((oldState) => !oldState)
     }
 
+    function handleTurnBack() {
+        navigation.goBack()
+    }
+
     async function handleSave() {
         try {
             await savePlant({
@@ -86,6 +91,12 @@ export function PlantSave() {
             showsVerticalScrollIndicator={false}
             contentContainerStyle={styles.container}
         >
+            <TouchableOpacity
+                style={styles.backContainer}
+                onPress={handleTurnBack}
+            >
+                <Feather name="chevron-left" style={styles.backButton} />
+            </TouchableOpacity>
             <View style={styles.container}>
                 <View style={styles.plantInfo}>
                     <SvgFromUri uri={plant.photo} height={150} width={150} />
@@ -100,7 +111,7 @@ export function PlantSave() {
                     <Text style={styles.alertLabel}>
                         Escolha o melhor horário para ser lembrado:
                     </Text>
-                    {showDatePicker && (
+                    {/* {showDatePicker && (
                         <DateTimePicker
                             value={selectedDateTime}
                             mode="time"
@@ -117,7 +128,7 @@ export function PlantSave() {
                                 {`Mudar ${format(selectedDateTime, 'HH:mm')}`}
                             </Text>
                         </TouchableOpacity>
-                    )}
+                    )} */}
                     <Button title="Cadastrar planta" onPress={handleSave} />
                 </View>
             </View>
@@ -129,7 +140,8 @@ const styles = StyleSheet.create({
     container: {
         flex: 1,
         justifyContent: 'space-between',
-        backgroundColor: colors.shape
+        backgroundColor: colors.shape,
+        position: 'relative'
     },
     plantInfo: {
         flex: 1,
@@ -196,5 +208,15 @@ const styles = StyleSheet.create({
         color: colors.heading,
         fontSize: 24,
         fontFamily: fonts.text
+    },
+    backContainer: {
+        position: 'absolute',
+        top: 100,
+        left: 32,
+        zIndex: 99
+    },
+    backButton: {
+        fontSize: 32,
+        color: colors.green_dark
     }
 })

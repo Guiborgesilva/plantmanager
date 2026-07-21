@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react'
 import { StyleSheet, View, Text, Image, FlatList, Alert } from 'react-native'
 
 import { Header } from '../components/Header'
-import { Load } from '../components/Load'
+import { Load, LoadMessageIfNotHavePlant } from '../components/Load'
 import { PlantCardSecondary } from '../components/PlantCardSecondary'
 
 import colors from '../styles/colors'
@@ -43,26 +43,37 @@ export function MyPlants() {
 
     useEffect(() => {
         async function loadStorageData() {
-            const plantsStoraged = await loadPlant()
+            try {
+                const plantsStoraged = await loadPlant()
+                setMyPlants(plantsStoraged)
 
-            const nextTime = formatDistance(
-                new Date(plantsStoraged[0].dateTimeNotification).getTime(),
-                new Date().getTime(),
-                { locale: ptBR }
-            )
+                if (plantsStoraged.length > 0) {
+                    const nextTime = formatDistance(
+                        new Date(
+                            plantsStoraged[0].dateTimeNotification
+                        ).getTime(),
+                        new Date().getTime(),
+                        { locale: ptBR }
+                    )
 
-            setNextWaterd(
-                `Não esqueça de regar a ${plantsStoraged[0].name} à ${nextTime}.`
-            )
-
-            setMyPlants(plantsStoraged)
-            setLoading(false)
+                    setNextWaterd(
+                        `Não esqueça de regar a ${plantsStoraged[0].name} à ${nextTime}.`
+                    )
+                }
+            } catch (error) {
+                console.error(error)
+                Alert.alert('Não foi possível carregas as plantas! 😥')
+            } finally {
+                setLoading(false)
+            }
         }
 
         loadStorageData()
     }, [])
 
     if (loading) return <Load />
+
+    if (!myPlants.length) return <LoadMessageIfNotHavePlant />
 
     return (
         <View style={styles.container}>
@@ -72,7 +83,7 @@ export function MyPlants() {
                 <Text style={styles.spotlightText}>{nextWaterd}</Text>
             </View>
             <View style={styles.plants}>
-                <Text style={styles.plantsTitle}>Próximas regadas</Text>
+                <Text style={styles.plantsTitle}>Próximas regas</Text>
                 <FlatList
                     data={myPlants}
                     keyExtractor={(item) => String(item.id)}

@@ -1,3 +1,5 @@
+import type { NavigatorScreenParams } from '@react-navigation/native'
+
 export interface PlantProps {
     id: string
     name: string
@@ -11,6 +13,21 @@ export interface PlantProps {
     }
     dateTimeNotification: Date
     hour: string
+}
+
+export type RootParamList = {
+    Welcome: undefined
+    UserIdentification: undefined
+    Confirmation: ConfirmationProps
+    PlantSave: {
+        plant: PlantProps
+    }
+    Home: NavigatorScreenParams<TabParamList>
+}
+
+export type TabParamList = {
+    PlantSelect: undefined
+    MyPlants: undefined
 }
 
 export interface ConfirmationProps {

@@ -4,7 +4,7 @@ import { SafeAreaView } from 'react-native-safe-area-context'
 import { Button } from '../components/Button'
 import { useNavigation, useRoute } from '@react-navigation/native'
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack'
-import type { RootParamList } from '../routes/AppRoutes'
+import type { RootParamList } from '../@types/interfaces'
 
 import fonts from '../styles/fonts'
 import colors from '../styles/colors'
@@ -19,11 +19,13 @@ export function Confirmation() {
     const navigation = useNavigation<NativeStackNavigationProp<RootParamList>>()
     const routes = useRoute()
 
-    const { title, subtitle, buttonTitle, icon, nextScreen } =
+    const { title, subtitle, buttonTitle, icon } =
         routes.params as ConfirmationProps
 
     function handleMoveOn() {
-        navigation.navigate(nextScreen)
+        navigation.navigate('Home', {
+            screen: 'PlantSelect'
+        })
     }
 
     return (

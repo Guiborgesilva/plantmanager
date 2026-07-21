@@ -10,26 +10,14 @@ import { PlantSave } from '../pages/PlantSave'
 import { MyPlants } from '../pages/MyPlants'
 import AuthRoutes from './tab.routes'
 
-export type RootParamList = {
-    Welcome: undefined
-    UserIdentification: undefined
-    Confirmation: ConfirmationProps
-    PlantSelect: undefined
-    PlantSave: {
-        plant: PlantProps
-    }
-    MyPlants: undefined
-}
-
 const RootStack = createNativeStackNavigator({
     initialRouteName: 'Welcome',
     screens: {
         Welcome: Welcome,
         UserIdentification: UserIdentification,
         Confirmation: Confirmation,
-        PlantSelect: AuthRoutes,
         PlantSave: PlantSave,
-        MyPlants: AuthRoutes
+        Home: AuthRoutes
     },
     screenOptions: {
         headerShown: false
